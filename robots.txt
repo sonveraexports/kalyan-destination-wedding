@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kalyandestinationwedding.netlify.app/sitemap.xml
+Sitemap: https://kalyandestinationwedding.in/sitemap.xml
