@@ -16,6 +16,26 @@
 <style>
 :root{--wine:#2b171f;--wine2:#4a2b36;--gold:#8b6423;--gold2:#e6d1a8;--ivory:#faf7f1;--paper:#f1ece3;--ink:#231e1f;--muted:#5c5451;--line:#e0d4c4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.7 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}img,video{max-width:100%;display:block}.serif,h1,h2,h3,.brandname{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+
+/* Royal Welcome Curtain + Hero Reveal */
+.welcome-curtain{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at center,#3a1f2a 0%,#211118 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#f3eadc;transition:transform .95s cubic-bezier(.77,0,.175,1),opacity .7s ease;cursor:pointer}
+.welcome-curtain:after{content:'';position:absolute;inset:18px;border:1px solid rgba(230,209,168,.32);pointer-events:none}
+.welcome-curtain.hide{transform:translateY(-100%);pointer-events:none}
+.wc-seal{width:84px;height:84px;border:1.5px solid var(--gold2);border-radius:50%;overflow:hidden;margin-bottom:20px;background:#faf7f1;box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;transform:scale(.88);animation:wcPop .75s ease forwards .1s}
+.wc-seal img{width:100%;height:100%;object-fit:cover;transform:scale(1.16)}
+.wc-kicker{font-size:10.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold2);font-weight:600;opacity:0;animation:wcFade .7s ease forwards .25s}
+.wc-title{font:32px/1.2 Georgia,'Times New Roman',serif;letter-spacing:2.5px;color:#fff;margin:10px 0 6px;opacity:0;animation:wcFade .75s ease forwards .38s}
+.wc-sub{font:italic 14px Georgia,serif;color:#dfd2c3;opacity:0;animation:wcFade .75s ease forwards .5s}
+.wc-line{width:0;height:1px;background:var(--gold2);margin:20px auto 0;animation:wcLine 1.1s cubic-bezier(.22,1,.36,1) forwards .35s}
+@keyframes wcPop{to{opacity:1;transform:scale(1)}}
+@keyframes wcFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wcLine{to{width:140px}}
+@keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+body.hero-animate .hero-inner .eyebrow{opacity:0;animation:heroRise .75s ease forwards .15s}
+body.hero-animate .hero-inner h1{opacity:0;animation:heroRise .85s ease forwards .32s}
+body.hero-animate .hero-inner p{opacity:0;animation:heroRise .85s ease forwards .48s}
+body.hero-animate .hero-inner .btn{opacity:0;animation:heroRise .85s ease forwards .64s}
+
 .top{background:var(--wine);color:#f3eadc;text-align:center;padding:8px 14px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
 .nav{position:sticky;top:0;z-index:10;background:#fbf9f5f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 6vw}
 .brand{display:flex;gap:12px;align-items:center}.seal{width:54px;height:54px;border:1.5px solid var(--gold);border-radius:50%;overflow:hidden;display:block;flex-shrink:0;background:#faf7f1}.seal img{width:100%;height:100%;object-fit:cover;transform:scale(1.16)}.brandtext{display:flex;flex-direction:column}.brandname{font-size:19px;letter-spacing:2.5px;color:var(--wine);line-height:1.1}.brandtag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
@@ -87,11 +107,43 @@ footer{background:#201319;color:#d6cac1;padding:30px 7vw;display:flex;justify-co
   .bento-hero{grid-column:span 2;grid-row:span 2}
   .bento-wide{grid-column:span 2;grid-row:span 1}
   .lb-arrow{width:38px;height:38px;font-size:17px}.lb-prev{left:8px}.lb-next{right:8px}
+  .wc-title{font-size:25px}
 }
 @media(max-width:540px){.projects,.services,.approach{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img,.gallery video{height:145px}.videorow{grid-template-columns:1fr}.videorow video{max-height:260px}.project-cover{height:220px}.introphoto{min-height:300px}.brandname{font-size:17px}.hero{min-height:520px}.cta h2{font-size:34px}.founder-card{padding:22px}.founder-photo{width:105px;height:105px}}
 </style>
 </head>
 <body>
+
+<!-- Royal Welcome Curtain -->
+<div class="welcome-curtain" id="welcome-curtain" aria-hidden="true">
+  <div class="wc-seal"><img src="assets/logo.png" alt="Kalyan Destination Wedding"></div>
+  <div class="wc-kicker">Namaste · Welcome To</div>
+  <div class="wc-title">KALYAN</div>
+  <div class="wc-sub">Destination Wedding · Pan-India Celebrations</div>
+  <div class="wc-line"></div>
+</div>
+<script>
+(function(){
+  const wc=document.getElementById('welcome-curtain');
+  if(sessionStorage.getItem('kalyan_welcomed')){
+    wc.style.display='none';
+    document.body.classList.add('hero-animate');
+    return;
+  }
+  sessionStorage.setItem('kalyan_welcomed','1');
+  let dismissed=false;
+  function revealSite(){
+    if(dismissed)return;
+    dismissed=true;
+    wc.classList.add('hide');
+    document.body.classList.add('hero-animate');
+    setTimeout(()=>{wc.style.display='none';},1000);
+  }
+  setTimeout(revealSite,1750);
+  wc.addEventListener('click',revealSite);
+})();
+</script>
+
 <div class="top">Pan-India Destination Weddings · In-House Décor Production · Seamless Celebrations</div>
 <header class="nav"><a class="brand" href="#home" aria-label="Kalyan Destination Wedding"><span class="seal"><img src="assets/logo.png" alt="Kalyan Destination Wedding Logo"></span><span class="brandtext"><span class="brandname">KALYAN</span><span class="brandtag">Destination Wedding</span></span></a><button class="hamb" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button><nav class="links"><a href="#about">Our Story</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#showcase">Décor & Events</a><a href="#films">Films</a><a href="#contact">Contact</a></nav><a class="navbtn" href="#contact">Plan Your Wedding</a></header>
 <main>
@@ -128,19 +180,24 @@ footer{background:#201319;color:#d6cac1;padding:30px 7vw;display:flex;justify-co
 <section class="section soft" id="showcase"><div class="head"><div class="kicker">In-House Décor & Production Archive</div><h2>Curated Décor, Mandaps & Event Moments</h2><p>A curated lookbook of bespoke mandaps, enchanted pathways, floral installations, and live celebration moments from weddings across India.</p></div>
 <div class="bento-grid" id="showcase-featured">
 <a class="showcase-item bento-hero" href="assets/mixup/IMG-20250120-WA0133.jpg"><img src="assets/mixup/IMG-20250120-WA0133.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/umrao-nov-2026/1001045200.webp"><img src="assets/umrao-nov-2026/1001045200.webp" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/umrao-nov-2026/1001045203.webp"><img src="assets/umrao-nov-2026/1001045203.webp" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 <a class="showcase-item" href="assets/mixup/IMG-20240521-WA0107.jpg"><img src="assets/mixup/IMG-20240521-WA0107.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 <a class="showcase-item" href="assets/mixup/IMG-20240521-WA0195.jpg"><img src="assets/mixup/IMG-20240521-WA0195.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/umrao-nov-2026/1001045206.webp"><img src="assets/umrao-nov-2026/1001045206.webp" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 <a class="showcase-item" href="assets/mixup/IMG-20240521-WA0272.jpg"><img src="assets/mixup/IMG-20240521-WA0272.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
-<a class="showcase-item" href="assets/mixup/IMG-20240521-WA0317.jpg"><img src="assets/mixup/IMG-20240521-WA0317.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
-<a class="showcase-item" href="assets/mixup/IMG-20241212-WA0116.jpg"><img src="assets/mixup/IMG-20241212-WA0116.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
-<a class="showcase-item" href="assets/mixup/IMG-20241212-WA0120.jpg"><img src="assets/mixup/IMG-20241212-WA0120.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 <a class="showcase-item bento-hero" href="assets/mixup/IMG-20251012-WA0175.jpg"><img src="assets/mixup/IMG-20251012-WA0175.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
-<a class="showcase-item" href="assets/mixup/IMG-20241212-WA0121.jpg"><img src="assets/mixup/IMG-20241212-WA0121.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
-<a class="showcase-item" href="assets/mixup/IMG-20250407-WA0128.jpg"><img src="assets/mixup/IMG-20250407-WA0128.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/umrao-nov-2026/1001045212.webp"><img src="assets/umrao-nov-2026/1001045212.webp" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/mixup/IMG-20240521-WA0317.jpg"><img src="assets/mixup/IMG-20240521-WA0317.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 <a class="showcase-item bento-wide" href="assets/mixup/IMG-20260425-WA0097.jpg"><img src="assets/mixup/IMG-20260425-WA0097.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
-<a class="showcase-item bento-wide" href="assets/mixup/IMG-20250520-WA0141.jpg"><img src="assets/mixup/IMG-20250520-WA0141.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item bento-wide" href="assets/umrao-nov-2026/1001045215.webp"><img src="assets/umrao-nov-2026/1001045215.webp" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 </div>
 <div class="archive-grid" id="showcase-archive">
+<a class="showcase-item" href="assets/mixup/IMG-20241212-WA0116.jpg"><img src="assets/mixup/IMG-20241212-WA0116.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/mixup/IMG-20241212-WA0120.jpg"><img src="assets/mixup/IMG-20241212-WA0120.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/mixup/IMG-20241212-WA0121.jpg"><img src="assets/mixup/IMG-20241212-WA0121.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/mixup/IMG-20250407-WA0128.jpg"><img src="assets/mixup/IMG-20250407-WA0128.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
+<a class="showcase-item" href="assets/mixup/IMG-20250520-WA0141.jpg"><img src="assets/mixup/IMG-20250520-WA0141.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 <a class="showcase-item" href="assets/mixup/IMG-20250520-WA0145.jpg"><img src="assets/mixup/IMG-20250520-WA0145.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 <a class="showcase-item" href="assets/mixup/IMG-20251012-WA0174.jpg"><img src="assets/mixup/IMG-20251012-WA0174.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 <a class="showcase-item" href="assets/mixup/IMG-20251012-WA0196.jpg"><img src="assets/mixup/IMG-20251012-WA0196.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
@@ -161,15 +218,17 @@ footer{background:#201319;color:#d6cac1;padding:30px 7vw;display:flex;justify-co
 <a class="showcase-item" href="assets/mixup/IMG-20261130-WA0200.jpg"><img src="assets/mixup/IMG-20261130-WA0200.jpg" alt="Kalyan Destination Wedding Décor" loading="lazy"></a>
 </div>
 <div class="archive-toggle-wrap">
-  <button class="btn-outline" id="archive-toggle" type="button">View Complete Décor Archive (+18 Photos)</button>
+  <button class="btn-outline" id="archive-toggle" type="button">View Complete Décor Archive (+23 Photos)</button>
 </div>
 <div class="showcase-subhead"><div class="kicker">Live Production & Highlights</div><h3>Event Moments in Motion</h3></div>
 <div class="showcase-videos">
-<div class="showcase-vid vid-featured"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0178.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0178.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
-<div class="showcase-vid vid-featured"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0224.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0224.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
+<div class="showcase-vid vid-featured"><video controls playsinline preload="metadata" src="assets/umrao-nov-2026/1001046562.mp4"></video><button class="vid-expand" type="button" data-vid="assets/umrao-nov-2026/1001046562.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
+<div class="showcase-vid vid-featured"><video controls playsinline preload="metadata" src="assets/umrao-nov-2026/1001046567.mp4"></video><button class="vid-expand" type="button" data-vid="assets/umrao-nov-2026/1001046567.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
+<div class="showcase-vid"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0178.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0178.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
+<div class="showcase-vid"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0224.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0224.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
 <div class="showcase-vid"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0244.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0244.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
-<div class="showcase-vid"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0246.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0246.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
-<div class="showcase-vid"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0309.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0309.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
+<div class="showcase-vid vid-featured"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0246.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0246.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
+<div class="showcase-vid vid-featured"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250407-WA0309.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250407-WA0309.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
 <div class="showcase-vid vid-featured"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250520-WA0162.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250520-WA0162.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
 <div class="showcase-vid vid-featured"><video controls playsinline preload="metadata" src="assets/mixup/VID-20250520-WA0163.mp4"></video><button class="vid-expand" type="button" data-vid="assets/mixup/VID-20250520-WA0163.mp4" aria-label="Play full screen">⤢ Full Screen</button></div>
 </div>
@@ -218,7 +277,7 @@ document.getElementById('enquiry').addEventListener('submit',function(e){e.preve
   if(arch&&toggleBtn){
     toggleBtn.addEventListener('click',function(){
       const open=arch.classList.toggle('open');
-      toggleBtn.textContent=open?'Show Less':'View Complete Décor Archive (+18 Photos)';
+      toggleBtn.textContent=open?'Show Less':'View Complete Décor Archive (+23 Photos)';
       if(!open)document.getElementById('showcase').scrollIntoView({behavior:'smooth'});
     });
   }
